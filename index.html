@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Formato Final</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <!-- Cabecera con Título -->
+    <header class="titulo-seccion">
+        <h1>My Little Pony</h1>
+        <!-- Botones de Navegación -->
+        <nav class="botones-navegacion">
+            <button class="boton" onclick="mostrarSeccion('seccion-circulos')">Alicornios</button>
+            <button class="boton" onclick="mostrarSeccion('seccion-rombos')">Unicornios</button>
+            <button class="boton" onclick="mostrarSeccion('seccion-ovalados')">Pegaso</button>
+            <button class="boton" onclick="mostrarSeccion('seccion-rectangulos')">Terrestre</button>
+        </nav>
+    </header>
+ 
+    <!-- Contenedor de Secciones (una visible a la vez) -->
+    <div class="contenedor-secciones">
+        <!-- Sección 1: Figura Circular (Boton 1) -->
+        <section id="seccion-circulos" class="contenido-seccion">
+            <div class="figura-principal circular">
+                <img src="princesa.jpg" alt="">
+                <div class="info">
+                    <h3>Raza</h3>
+                    <p> Los alicornios son una raza especial y poderosa de ponis que poseen tanto alas de pegaso como cuerno de unicornio. Generalmente representan a la realeza en Equestria, como la Princesa Celestia, Luna, Cadance y Twilight Sparkle,
+                         combinando habilidades mágicas de los tres tipos de ponis.</p>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- Sección 2: Figura de Rombo (Boton 2) -->
+        <section id="seccion-rombos" class="contenido-seccion oculta">
+            <div class="figura-principal rombo">
+                <div class="rombo-contenedor">
+                    <img src="morado.webp" alt="">
+                </div>
+                <div class="info">
+                    <h3>Raza</h3>
+                    <p>Los unicornios son una de las tres razas principales de ponis (junto a pegasos y ponis terrestres) caracterizados por tener un cuerno en la frente que les permite usar magia, principalmente telequinesis, para manipular objetos y lanzar hechizos poseen un aura mágica distintiva al usar sus</p>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- Sección 3: Figura Ovalada (Boton 3) -->
+        <section id="seccion-ovalados" class="contenido-seccion oculta">
+            <div class="figura-principal ovalado">
+                <img src="Wonderbolts.webp" alt="Figura ovalada">
+                <div class="info">
+                    <h3>Raza</h3>
+                    <p>Los pegasos son una de las tres razas principales de ponis (junto a los terrestres y unicornios), caracterizados por tener alas, capacidad de volar y la habilidad especial de caminar sobre las nubes.
+                         Generalmente se encargan del control del clima y el cielo. </p>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- Sección 4: Figura Rectangular (Boton 4) -->
+        <section id="seccion-rectangulos" class="contenido-seccion oculta">
+            <div class="figura-principal rectangulo">
+                <img src="Imagen1oo.webp" alt="Figura rectangular">
+                <div class="info">
+                    <h3>Raza</h3>
+                    <p>Una de las tres razas principales de ponis, caracterizados por no tener alas ni cuernos. Se distinguen por su gran fuerza física, resistencia y una conexión profunda con la naturaleza, siendo expertos en agricultura y labores manuales.
+                         Ejemplos icónicos son Applejack y Pinkie Pie.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+ 
+    <!-- Botón Iniciar Sesión -->
+    <footer class="pie-seccion">
+        <button class="boton" onclick="mostrarSeccion('formulario-sesion')">Iniciar sesion</button>
+    </footer>
+ 
+    <!-- Formulario de Inicio de Sesión -->
+    <section id="formulario-sesion" class="formulario-seccion oculta">
+        <h2>Iniciar sesion</h2>
+        <input type="text" placeholder="Nombre">
+        <input type="text" placeholder="Numero">
+        <input type="email" placeholder="Correo">
+        <button class="boton enviar">Enviar</button>
+    </section>
+ 
+    <!-- Script de Control -->
+    <script>
+        function mostrarSeccion(idSeccion) {
+            // Oculta todas las secciones
+            const todasSecciones = document.querySelectorAll('.contenido-seccion, .formulario-seccion');
+            todasSecciones.forEach(seccion => seccion.classList.add('oculta'));
+            // Muestra la seleccionada y desplaza suavemente
+            const seccionSeleccionada = document.getElementById(idSeccion);
+            seccionSeleccionada.classList.remove('oculta');
+            seccionSeleccionada.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
